@@ -16,6 +16,9 @@ const TOOLS = [
 
 // group = which filter(s) the project sits under, space separated; cat = the label shown on the card
 const PROJECTS = [
+  { title: "Lily: an AI tenant line that takes maintenance calls in English or Spanish and turns them into Rent Manager work orders", cat: "AI voice", group: "voice automation",
+    tools: "Claude Code, Retell, Claude API, TypeScript, Fastify, Postgres, Drizzle, React, Rent Manager API, Mailgun, Textbelt, Docker, Dokploy",
+    img: "images/v2/projects/lily-ai-tenant-line.jpg" },
   { title: "Workspark: AI maintenance triage that turns tenant messages and calls into prioritised work orders", cat: "AI triage", group: "web dashboards voice",
     tools: "Claude Code, Next.js, React, TypeScript, Tailwind CSS, Supabase (Postgres, Realtime), Claude API, Vapi, Vercel, Vitest",
     link: "case-studies/workspark-maintenance-triage.html", img: "images/v2/case-studies/workspark-maintenance-triage/thumb.jpg" },
@@ -31,6 +34,9 @@ const PROJECTS = [
   { title: "Assistant: an AI chief of staff for a multi-business operator", cat: "AI agent", group: "agents",
     tools: "Claude Code, React, Python, Claude API, OpenAI (embeddings and Whisper), Redis, Vercel, Telegram, Gmail, Outlook, Smartsheet, Procore, Square POS",
     img: "images/v2/projects/assistant-chief-of-staff.jpg" },
+  { title: "RentWithMe.ai: an AI rental matching platform for NYC, with renter, landlord and admin dashboards and outreach by call, text and WhatsApp", cat: "Web app", group: "web dashboards",
+    tools: "Claude Code, Next.js, React, TypeScript, Supabase, Drizzle, Twilio, Green API (WhatsApp), Zoho CRM, Google Drive API, Vercel",
+    img: "images/v2/projects/rentwithme-revenue-os.jpg" },
   { title: "Alpha & Omega: team time and payroll tracker", cat: "Automation", group: "automation",
     tools: "Claude Code, React, Tailwind CSS, Supabase (Postgres), n8n",
     img: "images/v2/projects/alpha-omega-time-payroll.jpg" },
