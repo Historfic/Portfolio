@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI tenant line: case study | Rafael Bashan</title>
+  <meta name="description" content="How I built Nora, an AI phone line that answers a property manager's maintenance calls in English or Spanish, creates Rent Manager work orders and gets emergencies to a person.">
+  <meta property="og:title" content="Nora: an AI tenant maintenance line | Rafael Bashan">
+  <meta property="og:description" content="A case study: real tenants' maintenance calls turned into Rent Manager work orders and staff alerts, live in under four weeks.">
+  <meta property="og:image" content="https://historfic.github.io/Portfolio/images/v2/case-studies/ai-tenant-maintenance-line/thumb.jpg">
+  <link rel="icon" href="../images/v2/rafael-bashan.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo-name" href="../index.html" aria-label="Rafael Bashan, back to the home page">
+        <span class="name-letter" aria-hidden="true">R</span><span class="name-letter" aria-hidden="true">a</span><span class="name-letter" aria-hidden="true">f</span><span class="name-letter" aria-hidden="true">a</span><span class="name-letter" aria-hidden="true">e</span><span class="name-letter" aria-hidden="true">l</span><span class="name-letter" aria-hidden="true">&nbsp;</span><span class="name-letter" aria-hidden="true">B</span><span class="name-letter" aria-hidden="true">a</span><span class="name-letter" aria-hidden="true">s</span><span class="name-letter" aria-hidden="true">h</span><span class="name-letter" aria-hidden="true">a</span><span class="name-letter" aria-hidden="true">n</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#pricing">Pricing</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta js-calendly" href="https://calendly.com/raffymcfee/30min" target="_blank" rel="noopener">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero case-hero" id="top">
+      <div class="wrap">
+        <div class="hero-copy">
+          <a class="back-link" href="../index.html#work">Back to selected work</a>
+          <p class="hero-hello">Case study: an AI maintenance line for a property manager's tenants</p>
+          <h1>Nora</h1>
+          <p class="hero-intro">A property management company was taking about 49 maintenance requests a day, and staff typed most of them in by hand after a call or an email. I built Nora, an AI assistant that answers the maintenance line at any hour in English or Spanish. She checks the caller's address in Rent Manager during the call, and when she hangs up, each problem becomes a work order and staff get an alert. Real tenants have been calling her since 7 December 2026.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#diagrams">See how it fits together</a>
+            <a class="btn btn-ghost" href="#caught">What went wrong</a>
+          </div>
+          <dl class="stats">
+            <div><dt>calls answered in the first four days</dt><dd>58</dd></div>
+            <div><dt>work orders created with nobody touching them</dt><dd>28</dd></div>
+            <div><dt>seconds from hang-up to work order</dt><dd>~10</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <ol class="flow" aria-label="How one tenant call becomes a work order">
+            <li class="flow-step"><span class="flow-dot" aria-hidden="true"></span><span class="flow-text"><b>A tenant calls, any hour</b><span>English or Spanish, one problem or several</span></span></li>
+            <li class="flow-step"><span class="flow-dot" aria-hidden="true"></span><span class="flow-text"><b>Nora checks the address live</b><span>Against Rent Manager, during the call</span></span></li>
+            <li class="flow-step is-booked"><span class="flow-dot" aria-hidden="true"></span><span class="flow-text"><b>A work order and a staff alert</b><span>Emergencies texted until someone takes them</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="diagrams">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it fits together</h2>
+          <p>These are diagrams from the project documents. I changed the assistant's name and removed the client's and the staff's names. The admin pages hold real tenants' calls, so they aren't shown here.</p>
+        </div>
+        <div class="case-shots is-screens">
+          <figure class="case-shot">
+            <img src="../images/v2/case-studies/ai-tenant-maintenance-line/system.jpg" width="900" height="562" alt="System chart: a tenant's phone calls Nora on Retell, which talks to a server with an API, a worker and a Postgres database. The server reads and writes Rent Manager, asks Claude Haiku 5.5 for tickets, sends email and texts through Mailgun and Textbelt to staff phones, and staff replies come back signature-checked. Staff log in to an admin web app" loading="lazy">
+            <figcaption>The system. Nora runs on Retell. My server saves every call before it does anything else, asks Claude for the tickets, and creates the work orders in Rent Manager. It reads tenants live from Rent Manager and keeps no copy of them.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../images/v2/case-studies/ai-tenant-maintenance-line/call-flow.jpg" width="900" height="629" alt="Call flow in nine steps: the call is answered, anyone in danger is told to call 911, the reason for the call, the address with a live Rent Manager check, a name and number, each problem, an emergency check with a red path for gas, fire or smoke and for other emergencies, visit questions, and a summary read once" loading="lazy">
+            <figcaption>What Nora does on a maintenance call. The red boxes are the emergency path. For gas, fire or smoke she gives the safety step first and skips everything she doesn't need.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="brief">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The problem</h2>
+          <p>Before writing any code, I read a year of the company's maintenance requests from Rent Manager, read-only. There were 17,840 of them, about 49 a day. Staff typed 65% in by hand after a call or an email, and 26% came in outside office hours, when calls went to an answering service and were typed in the next day. Rent Manager has no Emergency priority, so 40% were simply marked High, and noticing a real emergency depended on someone reading it in time.</p>
+        </div>
+        <ul class="services">
+          <li class="service">
+            <h3>Answer every call, any hour</h3>
+            <p>Nights and weekends included, in English or Spanish. She asks before switching languages and never switches on background noise.</p>
+          </li>
+          <li class="service">
+            <h3>Know who is calling</h3>
+            <p>If the phone number is on file, she asks to confirm that apartment. If it isn't, she takes the address and checks it against Rent Manager while the tenant is still on the line.</p>
+          </li>
+          <li class="service">
+            <h3>One work order per problem</h3>
+            <p>A leak and a broken lock in one call become two work orders, each with its own priority and the reason for it.</p>
+          </li>
+          <li class="service">
+            <h3>Emergencies reach a person</h3>
+            <p>After hours, an emergency is texted to staff, who reply YES to take it. Reminders follow, and if nobody takes it within 20 minutes, everyone gets a NOT TAKEN notice.</p>
+          </li>
+          <li class="service">
+            <h3>Never the wrong home</h3>
+            <p>A work order is written only when the caller and the apartment both match. Anything else goes to a sheet with the reason, so staff can enter it by hand.</p>
+          </li>
+          <li class="service">
+            <h3>Staff can see every call</h3>
+            <p>An admin web app shows every call with its recording, transcript, tickets and Rent Manager match, plus who took each alert and how fast.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How a call becomes a work order</h2>
+          <p>Nora takes the call. Everything after the call runs on my own server, in code with tests. The triage and safety rules started in <a href="workspark-maintenance-triage.html">Workspark</a>, my 72-hour prototype, and were rebuilt here for real tenants and Rent Manager. From the first plan on 13 November to real tenants calling on 7 December took under four weeks.</p>
+        </div>
+        <ol class="timeline">
+          <li class="role">
+            <h3>Nora answers</h3>
+            <p class="role-text">When a call comes in, the server looks up the caller's number in Rent Manager, with four seconds to answer, so Nora can greet a known tenant with their apartment. During the call she checks a spoken address against Rent Manager. After a second miss she takes the address as said, so the call keeps moving. In office hours she transfers rent and leasing questions to the right office.</p>
+            <p class="role-tools">Retell, Rent Manager API, Fastify</p>
+          </li>
+          <li class="role">
+            <h3>The call is saved first</h3>
+            <p class="role-text">When the call ends, Retell sends it to a webhook that checks its signature and refuses replays. The call is saved before anything else happens, and a job queue does the rest, so a slow step never loses a call. Spoken card numbers are removed before anything is stored.</p>
+            <p class="role-tools">TypeScript, Postgres, pg-boss, Drizzle</p>
+          </li>
+          <li class="role">
+            <h3>Claude reads the call</h3>
+            <p class="role-text">One model call turns the transcript into tickets: one per problem, each with a category, a priority and the reason. That takes about two seconds and costs about $0.0005 a call. The answer is checked against a schema before it's saved.</p>
+            <p class="role-tools">Claude API (Haiku 5.5), Zod</p>
+          </li>
+          <li class="role">
+            <h3>Safety rules set the floor</h3>
+            <p class="role-text">Tested rules look for gas, fire or smoke, sparking, water on electrics, leaks, no heat in the heating season and lockouts. They can raise a priority but never lower it. They run over the whole call, so a hazard no ticket covers still gets a review ticket of its own.</p>
+            <p class="role-tools">TypeScript, Vitest</p>
+          </li>
+          <li class="role">
+            <h3>A work order, or a row to enter by hand</h3>
+            <p class="role-text">If the caller matched a tenant and the apartment agrees, a work order is created in Rent Manager. If Rent Manager is down, it's retried for a day. Entry permission is never set from a call: what the caller said about pets and access is labelled unconfirmed. Anything that can't be matched lands in a "Not logged" sheet within about a minute, with the reason.</p>
+            <p class="role-tools">Rent Manager API, Google Sheets</p>
+          </li>
+          <li class="role">
+            <h3>Staff are told</h3>
+            <p class="role-text">Every repair call emails staff: what the problem is, where, the work order number and the callback number. After hours, an emergency is also texted, and the alert keeps going until someone replies YES. The admin web app shows all of it.</p>
+            <p class="role-tools">Mailgun, Textbelt, React, Docker, Dokploy</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="caught">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What went wrong and what fixed it</h2>
+          <p>These are real problems from the first weeks. I found most of them by listening to every call and writing a review for the client after each day. Every fix went through a pull request with a code review, and 35 have been merged so far.</p>
+        </div>
+        <ul class="services">
+          <li class="service">
+            <h3>The line ran out of credit</h3>
+            <p>On day two, the voice platform's prepaid balance ran out, and for about four hours 10 calls went unanswered. The client turned on auto-recharge, no call was refused in the rest of the first week, and my call checks now look for refused calls.</p>
+          </li>
+          <li class="service">
+            <h3>A misheard "fire"</h3>
+            <p>Unclear audio came through as "Fire.", and Nora told the caller to leave the building and call 911. For a real fire that's the right answer. Now, when "fire" or "smoke" may have been misheard, she first asks "Did you say there's a fire?"</p>
+          </li>
+          <li class="service">
+            <h3>Transfers that ended in voicemail</h3>
+            <p>On day two, Nora made nine transfers and only one reached a person. One office line even sent callers straight back to her. She now transfers only in office hours, never to that line, and never twice to an office the caller already tried. When a transfer can't reach anyone, she takes a message instead.</p>
+          </li>
+          <li class="service">
+            <h3>A radiator "off the wall"</h3>
+            <p>A pest-control request asked for a radiator to be taken off the wall. The heat rule read "radiator ... off" as no heat and filed an emergency. The rule now ignores a radiator being moved off the wall, and tests check that "the heat has been off the whole week" still fires.</p>
+          </li>
+          <li class="service">
+            <h3>What the security test found</h3>
+            <p>Before launch, I tested the system with 143 requests from outside and 35 attack calls. A faked caller ID could file a work order marked "allowed to enter", and "No, the gas smell won't go away" slipped past the gas rule. Both were fixed before the first real tenant called.</p>
+          </li>
+          <li class="service">
+            <h3>Apartments tenants name differently</h3>
+            <p>Rent Manager names hundreds of units in ways nobody says aloud: padded zeros, the street in the name, dashes and "#" signs. Each format got its own matching rule, checked read-only against every unit name. A wrong match would put a work order on someone else's home, so an unclear match picks no unit.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Results and limits</h2>
+          <p>Nora is live on the line tenants call. The figures below are from the first four days, 7 to 11 December 2026, taken from Retell, Rent Manager and the "Not logged" sheet. It's too early to measure hours saved.</p>
+        </div>
+        <div class="case-results">
+          <div>
+            <h3>What it delivered</h3>
+            <ul>
+              <li>58 calls answered and 28 work orders created in Rent Manager with nobody touching them. 12 callers were transferred to an office.</li>
+              <li>A water leak reported at 6:29 AM took a 2-minute call, and its work order was in Rent Manager 10 seconds after hang-up.</li>
+              <li>Nora replies in about 0.6 seconds. The voice costs about 17¢ a call minute and the AI about $0.0005 a call.</li>
+              <li>Spanish-speaking callers get the whole call in Spanish, and tenants get help with the tenant portal at any hour.</li>
+              <li>4,188 automated tests, and a code review on every pull request.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What it can't do yet</h3>
+            <ul>
+              <li>21 requests from the first four days couldn't be matched and wait for staff to enter them: 12 phone numbers weren't on file, 7 apartments didn't match, and 2 buildings weren't on the list it may write to.</li>
+              <li>Requests sent through the tenant portal don't reach Nora, so an emergency sent that way gets no alert. Extending her triage to the portal has been proposed.</li>
+              <li>A short "ok" from the caller can still stop her mid-sentence.</li>
+              <li>Callers who speak neither English nor Spanish are hard for her to follow.</li>
+              <li>Recognising a repeat call about an open repair is built and tested but sits behind a switch. Booking repair visits comes last.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="case-takeaway">The AI takes the call and reads it. Plain code decides whether it's an emergency and whose home it is, and when it isn't sure, a person gets it.</p>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Missing calls after hours?</h2>
+          <p>I build AI phone lines that answer every call, create the work order in the system you already use and get emergencies to a person, and I'll tell you what they can't do yet. Book a free 30-minute call.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary js-calendly" href="https://calendly.com/raffymcfee/30min" target="_blank" rel="noopener">Book a meeting</a>
+          </div>
+        </div>
+        <dl class="contact-details">
+          <div><dt>Location</dt><dd>Pampanga, Philippines</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Rafael Bashan</span>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/Historfic" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/rafael-bashan-88486620b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01a2ed0ec55b03ceea" target="_blank" rel="noopener">Upwork</a>
+        <a href="https://www.onlinejobs.ph/jobseekers/info/3424593" target="_blank" rel="noopener">OnlineJobs.ph</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="../script.js"></script>
+</body>
+</html>

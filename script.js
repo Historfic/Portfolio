@@ -16,9 +16,9 @@ const TOOLS = [
 
 // group = which filter(s) the project sits under, space separated; cat = the label shown on the card
 const PROJECTS = [
-  { title: "Lily: an AI tenant line that takes maintenance calls in English or Spanish and turns them into Rent Manager work orders", cat: "AI voice", group: "voice automation",
+  { title: "Nora: an AI tenant line that takes maintenance calls in English or Spanish and turns them into Rent Manager work orders", cat: "AI voice", group: "voice automation",
     tools: "Claude Code, Retell, Claude API, TypeScript, Fastify, Postgres, Drizzle, React, Rent Manager API, Mailgun, Textbelt, Docker, Dokploy",
-    img: "images/v2/projects/lily-ai-tenant-line.jpg" },
+    link: "case-studies/ai-tenant-maintenance-line.html", img: "images/v2/case-studies/ai-tenant-maintenance-line/thumb.jpg" },
   { title: "Workspark: AI maintenance triage that turns tenant messages and calls into prioritised work orders", cat: "AI triage", group: "web dashboards voice",
     tools: "Claude Code, Next.js, React, TypeScript, Tailwind CSS, Supabase (Postgres, Realtime), Claude API, Vapi, Vercel, Vitest",
     link: "case-studies/workspark-maintenance-triage.html", img: "images/v2/case-studies/workspark-maintenance-triage/thumb.jpg" },
